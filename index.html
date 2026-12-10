@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conexión de Dos: un juego para descubrir cuánto se conocen en pareja.">
+    <meta name="theme-color" content="#160b2b">
+<title>Conexión de Dos ❤️</title>
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<!-- INICIO -->
+<section id="inicio" class="pantalla activa">
+
+    <h1>❤️ CONEXIÓN DE DOS</h1>
+
+    <p>Dos personas, una conexión y un juego para descubrir cuánto se conocen.</p>
+
+    <div class="tarjeta">
+        <h2>Ingresa los nombres</h2>
+
+        <input id="jugador1" type="text" placeholder="Nombre del jugador 1">
+
+        <input id="jugador2" type="text" placeholder="Nombre del jugador 2">
+
+        <button onclick="comenzar()">COMENZAR ❤️</button>
+    </div>
+
+    <p class="pequeno">
+        Juego para adultos. Todos los retos son obligatorios.👿
+    </p>
+
+</section>
+
+
+<!-- INSTRUCCIONES -->
+<section id="instrucciones" class="pantalla">
+
+    <h1>¿CÓMO SE JUEGA?</h1>
+
+    <div class="tarjeta">
+        <p>❤️ Cada jugador responderá las mismas 15 preguntas.</p>
+        <p>🔥 El juego tendrá 3 rondas de 5 preguntas diferentes.</p>
+        <p>💋 Después deberán adivinar las respuestas de su pareja.</p>
+        <p>🏆 Cada respuesta correcta suma un punto.</p>
+        <p>🌶️ Los retos aumentarán su intensidad en cada ronda.</p>
+        <p>🎲 Los retos no se repetirán durante la partida.</p>
+    </div>
+
+    <button onclick="iniciarCuestionario()">¡ENTENDIDO!</button>
+
+</section>
+
+
+<!-- CUESTIONARIO -->
+<section id="cuestionario" class="pantalla">
+
+    <h2 id="tituloCuestionario"></h2>
+
+    <p id="numeroPregunta"></p>
+
+    <div class="progreso">
+        <div class="barra" id="barraProgreso"></div>
+    </div>
+
+    <div class="pregunta" id="preguntaActual"></div>
+
+    <textarea id="respuesta" placeholder="Escribe tu respuesta aquí..."></textarea>
+
+    <button onclick="guardarRespuesta()">GUARDAR Y CONTINUAR</button>
+
+</section>
+
+
+<!-- CAMBIO DE JUGADOR -->
+<section id="cambio" class="pantalla">
+
+    <h1>❤️ CAMBIO DE TURNO</h1>
+
+    <div class="tarjeta">
+        <h2 id="mensajeCambio"></h2>
+        <p>Ahora responde las mismas 15 preguntas.</p>
+        <p>Recuerda no mirar las respuestas de tu pareja.</p>
+    </div>
+
+    <button onclick="continuarCuestionario()">CONTINUAR</button>
+
+</section>
+
+
+<!-- PREPARACIÓN -->
+<section id="preparacion" class="pantalla">
+
+    <h1>🔥 ¡TODO LISTO!</h1>
+
+    <div class="tarjeta">
+        <h2>Las tres rondas</h2>
+        <p>💗 Ronda 1: Nivel coqueto.</p>
+        <p>🔥 Ronda 2: Nivel atrevido.</p>
+        <p>🌶️ Ronda 3: Nivel muy hot.</p>
+        <p>Cada ronda tendrá cinco preguntas.</p>
+        <p>Los retos serán diferentes durante toda la partida.</p>
+    </div>
+
+    <button onclick="comenzarJuego()">INICIAR JUEGO</button>
+
+</section>
+
+
+<!-- JUEGO -->
+<section id="juego" class="pantalla">
+
+    <h1 id="tituloRonda"></h1>
+
+    <span class="nivel" id="nivelRonda"></span>
+
+    <div class="puntos">
+
+        <div>
+            <span id="nombrePuntos1"></span>
+            <strong id="puntos1">0</strong>
+        </div>
+
+        <div>
+            <span id="nombrePuntos2"></span>
+            <strong id="puntos2">0</strong>
+        </div>
+
+    </div>
+
+    <p id="numeroPreguntaJuego"></p>
+
+    <div class="progreso">
+        <div class="barra" id="barraJuego"></div>
+    </div>
+
+    <div class="tarjeta">
+
+        <h2 id="turnoJugador"></h2>
+
+        <p>¿Qué crees que respondió tu pareja?</p>
+
+        <div class="pregunta" id="preguntaJuego"></div>
+
+        <textarea id="respuestaAdivinada"
+        placeholder="Escribe la respuesta que crees correcta..."></textarea>
+
+        <button onclick="comprobarRespuesta()">COMPROBAR RESPUESTA</button>
+
+    </div>
+
+</section>
+
+
+<!-- RESULTADO -->
+<section id="resultadoRonda" class="pantalla">
+
+    <h1 id="tituloResultado"></h1>
+
+    <div class="tarjeta">
+
+        <p id="mensajeResultado"></p>
+
+        <div class="pregunta" id="respuestaCorrecta"></div>
+
+        <div class="reto" id="retoResultado"></div>
+
+    </div>
+
+    <button onclick="siguientePregunta()">CONTINUAR</button>
+
+</section>
+
+
+<!-- FINAL -->
+<section id="final" class="pantalla">
+
+    <h1>🏆 FIN DEL JUEGO</h1>
+
+    <div class="tarjeta">
+        <h2 id="ganador"></h2>
+        <p>¡Gracias por jugar Conexión de Dos🤫😈!</p>
+    </div>
+
+    <div class="puntos">
+
+        <div>
+            <span id="nombreFinal1"></span>
+            <strong id="finalPuntos1"></strong>
+        </div>
+
+        <div>
+            <span id="nombreFinal2"></span>
+            <strong id="finalPuntos2"></strong>
+        </div>
+
+    </div>
+
+    <button onclick="location.reload()">VOLVER A JUGAR ❤️</button>
+
+</section>
+
+</div>
+
+
+<script src="js/app.js" defer></script>
+
+</body>
+</html>
